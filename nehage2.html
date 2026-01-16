@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> مستر يحيي سامي</title>
+
+  <!-- خط عربي واضح -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+nav {
+  display: flex;
+  white-space: nowrap;
+}
+
+nav button {
+  flex: 0 0 auto;
+  min-width: 100px;
+}
+
+:root{
+  --bg: #0f1419;
+  --section: #0f1419;
+  --card: #161b22;
+  --primary: #4aa3df;
+  --primary-soft: #368bcf;
+  --border: #1f2937;
+  --text: #e6edf3;
+  --muted: #9ca3af;
+  --accent: #4aa3df;
+}
+
+*{box-sizing: border-box}
+
+body{
+  margin:0;
+  font-family:"Cairo", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== Navbar ===== */
+.navbar{
+  background: var(--card);
+  border-bottom:1px solid var(--border);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand .logo{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  background: var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+  font-size:18px;
+}
+
+.brand h1{
+  font-size:18px;
+  margin:0;
+  color:var(--accent);
+}
+
+.menu-toggle{
+  display:none;
+  background:transparent;
+  border:none;
+  color:var(--accent);
+  font-size:26px;
+  cursor:pointer;
+}
+
+.nav-links{
+  display: none;
+  flex-direction: column;
+  gap:14px;
+  align-items:center;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.nav-links.show{
+  display:flex;
+}
+
+.nav-links.show{
+  display: flex;
+}
+
+
+.nav-links li{
+  cursor:pointer;
+  transition:.15s;
+}
+
+.nav-links li:hover{
+  color:var(--accent);
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:260px;
+  height:100vh;
+  padding:80px 16px 20px;
+  background:#0b0f14;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:right .32s cubic-bezier(.2,.9,.2,1);
+  z-index:1250;
+  border-left:1px solid var(--border);
+}
+
+.sidebar.show{ right:0 }
+
+.sidebar button{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.sidebar button:hover{
+  background:var(--primary-soft);
+}
+
+/* overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:1100;
+  display:none;
+}
+
+.overlay.show{ display:block }
+
+/* ===== Main content ===== */
+.container{
+  max-width:1100px;
+  margin:90px auto 60px;
+  padding:12px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:20px;
+  border:1px solid var(--border);
+}
+
+/* marquee */
+.marquee.right{ color:#ffd479 }
+.marquee.left{ color:var(--accent) }
+
+/* ===== Login ===== */
+.login-box{
+  background:var(--card);
+  padding:22px;
+  border-radius:14px;
+  border:1px solid var(--border);
+}
+
+.login-box h2{ color:var(--accent) }
+
+.login-box input,
+.login-box select,
+.login-box textarea{
+  background:#0f1419;
+  color:var(--text);
+}
+
+/* ===== Sections ===== */
+.section h2{ color:var(--accent) }
+
+.lesson-card{
+  background:#0f1419;
+}
+
+.lesson-card h3{ color:var(--accent) }
+
+/* Buttons */
+.btn, button{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn:hover, button:hover{
+  background:var(--primary-soft);
+}
+
+/* Forms */
+#loginForm,
+#registerForm{
+  background:var(--card);
+  border:1px solid var(--border);
+}
+
+#loginForm input,
+#registerForm input,
+#registerForm select{
+  background:#0f1419;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+#loginForm button,
+#registerForm button{
+  background:var(--primary);
+  color:#fff;
+}
+
+#loginForm button:hover,
+#registerForm button:hover{
+  background:var(--primary-soft);
+}
+/* ===== interactions ===== */
+.btn:active{ transform:translateY(1px) }
+
+/* ===== toast ===== */
+.toast{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:22px;
+  background:#1e1e1e;
+  color:#eaeaea;
+  padding:10px 16px;
+  border-radius:12px;
+  z-index:1400;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
+  font-weight:600;
+  display:none;
+}
+.toast.show{ display:block; animation:toastIn .36s ease; }
+
+@keyframes toastIn{
+  from{opacity:0; transform:translateX(-50%) translateY(10px)}
+  to{opacity:1; transform:translateX(-50%) translateY(0)}
+}
+
+/* ===== confetti ===== */
+.confetti{
+  position:fixed;
+  left:0; right:0; top:20%;
+  pointer-events:none;
+  z-index:1500;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.confetti .c{
+  animation:fall 1600ms linear forwards;
+  font-size:20px;
+}
+@keyframes fall{
+  0%{ transform:translateY(-20px); opacity:0 }
+  50%{ opacity:1 }
+  100%{ transform:translateY(260px); opacity:0 }
+}
+
+/* ===== helpers ===== */
+.muted-small{
+  color:#9fcde6;
+  font-size:13px;
+  opacity:.85;
+}
+
+/* ===== top nav ===== */
+nav{
+  display:flex;
+  overflow-x:auto;
+  white-space:nowrap;
+  -webkit-overflow-scrolling:touch;
+  background:#121212;
+}
+
+nav a, nav button{
+  flex:0 0 auto;
+  padding:10px;
+  min-width:90px;
+  text-align:center;
+  color:#cfeaff;
+  background:transparent;
+  border:none;
+}
+
+/* ===== mobile menu ===== */
+@media (max-width:768px){
+  .navbar ul{
+    display:none;
+    flex-direction:column;
+    background:#0f0f0f;
+    position:absolute;
+    top:60px;
+    right:10px;
+    width:200px;
+    padding:10px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.7);
+  }
+
+  .navbar ul.show{ display:flex }
+
+  .navbar ul li{
+    padding:10px;
+    border-bottom:1px solid #4fb3ff;
+    color:#e6f4ff;
+  }
+
+  .menu-toggle{ display:block }
+}
+
+/* ===== login page layout ===== */
+#loginPage form{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+#loginPage button{
+  width:100%;
+  max-width:300px;
+}
+
+/* ===== forms ===== */
+#loginForm,
+#registerForm{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  max-width:420px;
+  margin:30px auto;
+  padding:25px 20px;
+  background:#161616;
+  border:1px solid #3fa9f5;
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,.8);
+}
+
+/* ===== inputs ===== */
+#loginForm input,
+#registerForm input,
+#registerForm select,
+.form-row input,
+.form-row textarea,
+.form-row select{
+  width: 100%;
+  padding: 16px;        /* 👈 كبرنا الخانة */
+  font-size: 17px;      /* 👈 كبرنا الخط */
+  border-radius: 10px;
+  border: 2px solid #4fb3ff;
+  background: #0f1419;
+  color: #ffffff;
+}
+
+
+/* ===== buttons ===== */
+#loginForm button,
+#registerForm button{
+  width:100%;
+  max-width:360px;
+  padding:10px;
+  border-radius:10px;
+  background:#4fb3ff;
+  color:#0b1a26;
+  font-size:16px;
+  border:none;
+  cursor:pointer;
+  transition:.25s;
+}
+
+#loginForm button:hover,
+#registerForm button:hover{
+  background:#6fc4ff;
+}
+/* توسيط صفحة تسجيل الدخول بالكامل */
+#loginPage{
+  min-height:100vh;
+  display:flex;
+  justify-content:center; /* أفقي */
+  align-items:center;     /* عمودي */
+}
+#loginForm input, 
+#registerForm input, 
+#registerForm select {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #07c268;
+  background-color: #d0bd99;
+  margin-bottom: 12px; /* 👈 المسافة بين كل بوكس */
+}
+.menu-btn{
+  width: 100%;              /* ✅ بعرض المنصة */
+  background: #1f7a4f;
+  color: white;
+  border: none;
+  padding: 14px;            /* أعرض */
+  font-size: 18px;
+  border-radius: 0;         /* شكله شريط */
+  cursor: pointer;
+}
+/* ===== تعديل شكل صناديق إضافة درس بدون ما نبوّظ حاجة ===== */
+input, textarea, select {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(100, 180, 255, 0.4) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #cfdfff !important;
+}
+/* ===== تصليح أزرار تسجيل الدخول والتسجيل ===== */
+#loginForm button,
+#registerForm button {
+  background: linear-gradient(135deg, #4fb3ff, #1f7aff) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+#loginForm button:hover,
+#registerForm button:hover {
+  background: linear-gradient(135deg, #6fc4ff, #3a8dff) !important;
+}
+
+</style>
+<body>
+
+
+
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">أ</div>
+      <h1>مستر يحيي سامي</h1>
+    </div>
+<button class="menu-btn" onclick="toggleMenu()">☰ القائمة</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li onclick="showSection('home')">🏠 الرئيسية</li>
+      <li onclick="showSection('lessons')">📚 الدروس</li>
+      <li onclick="showSection('exams')">📝 الامتحانات</li>
+      <li onclick="showSection('contact')">☎️ تواصل</li>
+      <li onclick="showSection('account')">👤 حسابي</li>
+      <li id="navResults" style="display:none;" onclick="showTeacherResults()">📊 النتائج</li>
+<li id="navLogs" style="display:none;" onclick="showLoginLogs()">🕵️‍♂️ السجل</li>
+
+    </ul>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+  <!-- SIDEBARS -->
+  <div class="sidebar" id="teacherMenu" style="display:none;">
+    <button onclick="showSection('lessons')">📚 عرض الدروس</button>
+    <button onclick="showSection('addLesson')">➕ إضافة درس</button>
+    <button onclick="showSection('account')">⚙️ إدارة الحساب</button>
+    <button onclick="showTeacherResults()">📊 نتائج الطلاب</button>
+<button onclick="showLoginLogs()">🕵️‍♂️ سجل الدخول</button>
+    <button onclick="logout()">🚪 تسجيل الخروج</button>
+  </div>
+
+  <div class="sidebar" id="studentMenu" style="display:none;">
+    <button onclick="showSection('lessons')">📚 عرض الدروس</button>
+    <button onclick="showSection('account')">⚙️ إدارة الحساب</button>
+    <button onclick="logout()">🚪 تسجيل الخروج</button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="section" id="toast"></div>
+  <div class="section" id="confetti"></div>
+
+  <!-- MAIN -->
+  <div class="section">
+
+    <!-- LOGIN / REGISTER -->
+    <div id="loginPage">
+      <div class="section">
+        <div class="section" id="registerForm">
+          <h2>تسجيل جديد</h2>
+          <input type="text" id="username" placeholder="👤 الاسم رباعي">
+          <input type="text" id="studentPhone" placeholder="📱 رقم تليفون الطالب" maxlength="11" onkeypress="return /[0-9]/.test(event.key)">
+          <input type="text" id="parentPhone" placeholder="📞 رقم ولي الأمر" maxlength="11" onkeypress="return /[0-9]/.test(event.key)">
+          <input type="text" id="class" placeholder="🏫 الصف الدراسي">
+          <input type="text" id="section" placeholder="📖 الشعبة">
+          <select id="gender">
+            <option value="">⚧ النوع</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+          </select>
+          <input type="password" id="password" placeholder="🔑 كلمة المرور (٨ حروف على الأقل)">
+          <button class="section" onclick="register()">تسجيل جديد</button>
+          <p class="muted" onclick="showLoginForm()">عندي حساب بالفعل — اضغط هنا</p>
+        </div>
+
+        <div class="login-box" id="loginForm" style="display:none;">
+          <h2>تسجيل دخول</h2>
+          <input type="text" id="loginName" placeholder="👤 الاسم رباعي">
+          <input type="password" id="loginPass" placeholder="🔑 كلمة المرور">
+          <button class="btn" onclick="login()">تسجيل دخول</button>
+          <p class="muted" onclick="showRegisterForm()">إنشاء حساب جديد</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN PAGE -->
+    <div id="mainPage" style="display:none;">
+      <div class="card section active" id="home">
+        <div class="marquee-box">
+          <div class="marquee right">📢 منصة الأسطورة | يحيي سامي 🎉 — تعال نبتدي المادة بطريقتنا 🏆</div>
+          <div class="marquee left">مرحبًا بك في المنصة يا بطل 🚀</div>
+        </div>
+      </div>
+      <!-- ===== لوحة المدرس ===== -->
+<div class="card section" id="teacherResults" style="display:none;">
+  <h2>📊 نتائج الطلاب</h2>
+  <div style="overflow:auto">
+    <table border="1" width="100%" style="border-collapse:collapse;text-align:center;">
+      <thead>
+        <tr>
+          <th>الاسم</th>
+          <th>هاتف الطالب</th>
+          <th>هاتف ولي الأمر</th>
+          <th>الصف</th>
+          <th>الشعبة</th>
+          <th>الدرجة</th>
+          <th>بداية الامتحان</th>
+          <th>نهاية الامتحان</th>
+          <th>التاريخ</th>
+        </tr>
+      </thead>
+      <tbody id="resultsTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card section" id="loginLogs" style="display:none;">
+  <h2>🕵️‍♂️ سجل الدخول للمنصة</h2>
+  <table border="1" width="100%" style="border-collapse:collapse;text-align:center;">
+    <thead>
+      <tr>
+        <th>الاسم</th>
+        <th>كلمة المرور</th>
+        <th>الهاتف</th>
+        <th>الصف</th>
+        <th>التاريخ</th>
+        <th>الوقت</th>
+      </tr>
+    </thead>
+    <tbody id="logsTable"></tbody>
+  </table>
+</div>
+
+
+      <div class="card section" id="lessons">
+        <h2>📚 الدروس المتاحة</h2>
+        <div class="grid" id="lessonsList"></div>
+        <p class="muted-small">أضف درساً وجرب تضغط تشغيل الفيديو 👇</p>
+      </div>
+
+      <div class="card section" id="addLesson">
+        <h2>➕ إضافة درس جديد</h2>
+
+        <div class="form-row">
+          <label>📖 عنوان الدرس</label>
+          <input type="text" id="lessonTitle" placeholder="مثال: حصة في الجبر">
+        </div>
+
+        <div class="form-row">
+          <label>🎥 رابط الفيديو (MP4)</label>
+          <input type="text" id="lessonVideo" placeholder="https://.../video.mp4">
+        </div>
+
+        <div class="form-row">
+          <label>📝 وصف الدرس</label>
+          <textarea id="lessonDesc" placeholder="ملخص بسيط للدرس"></textarea>
+        </div>
+
+        <button class="btn" onclick="saveLesson()">💾 حفظ الدرس</button>
+      </div>
+
+      <div class="card section" id="exams">
+        <h2>📝 الامتحانات</h2>
+        <p>سيتم إضافة امتحانات تفاعلية قريبًا — هنبتدي بحاجة بسيطة بعد كده 😎</p>
+      </div>
+
+      <div class="card section" id="contact">
+        <h2>☎️ للتواصل معنا</h2>
+        <p>📱 رقم الهاتف: 01000000000</p>
+        <p>📧 البريد الإلكتروني: example@email.com</p>
+      </div>
+
+      <div class="card section" id="account">
+        <h2>⚙️ إدارة الحساب</h2>
+
+        <div class="form-row">
+          <label>👤 الاسم رباعي</label>
+          <input type="text" id="accName" placeholder="الاسم">
+        </div>
+
+        <div class="form-row">
+          <label>📱 رقم الطالب</label>
+          <input type="text" id="accStudentPhone" placeholder="010...">
+        </div>
+
+        <div class="form-row">
+          <label>📞 رقم ولي الأمر</label>
+          <input type="text" id="accParentPhone" placeholder="010...">
+        </div>
+
+        <div class="form-row">
+          <label>🏫 الصف الدراسي</label>
+          <input type="text" id="accClass" placeholder="الصف">
+        </div>
+
+        <div class="form-row">
+          <label>📖 الشعبة</label>
+          <input type="text" id="accSection" placeholder="الشعبة">
+        </div>
+
+        <div class="form-row">
+          <label>⚧ النوع</label>
+          <select id="accGender">
+            <option value="">اختر</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>🔑 كلمة المرور</label>
+          <input type="password" id="accPass" placeholder="****">
+        </div>
+
+        <button class="btn" onclick="updateAccount()">💾 حفظ التغييرات</button>
+      </div>
+    </div>
+  </div>
+
+
+<div style="text-align: center; margin: 30px 0;">
+  <button onclick="logout()" 
+          style="background-color: #e74c3c; color: white; padding: 12px 25px; 
+                 border: none; border-radius: 8px; font-size: 18px; cursor: pointer;">
+    🚪 تسجيل الخروج
+  </button>
+</div>
+<script>
+  var loginLog = JSON.parse(localStorage.getItem("loginLog") || "[]");
+
+/* ========== Small UI helpers ========== */
+function showToast(text, time=2000){
+  const t = document.getElementById('toast');
+  t.innerText = text;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), time);
+}
+var users = [];
+
+
+function launchConfetti(){
+  const wrap = document.getElementById('confetti');
+  wrap.innerHTML = '';
+  for(let i=0;i<18;i++){
+    const span = document.createElement('div');
+    span.className = 'c';
+    span.style.left = (10 + Math.random()*80) + '%';
+    span.style.animationDelay = (Math.random()*600) + 'ms';
+    span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    wrap.appendChild(span);
+    setTimeout(()=> { span.remove(); }, 1800 + Math.random()*600);
+  }
+}
+
+/* ========== Sidebar toggle ========== */
+function toggleMenu(){
+  const navLinks = document.querySelector(".navbar ul");
+  navLinks.classList.toggle("show");
+}
+function closeMenu(){
+  document.querySelector(".navbar ul").classList.remove("show");
+}
+
+/* ========== App Logic ========== */
+let currentUser = null;
+
+function showLoginForm(){ 
+  document.getElementById("registerForm").style.display="none"; 
+  document.getElementById("loginForm").style.display="block"; 
+}
+function showRegisterForm(){ 
+  document.getElementById("registerForm").style.display="block"; 
+  document.getElementById("loginForm").style.display="none"; 
+}
+
+/* ===== Register ===== */
+function register(){
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  let user = {
+    name: document.getElementById("username").value.trim(),
+    studentPhone: document.getElementById("studentPhone").value.trim(),
+    parentPhone: document.getElementById("parentPhone").value.trim(),
+    class: document.getElementById("class").value.trim(),
+    section: document.getElementById("section").value.trim(),
+    gender: document.getElementById("gender").value,
+    pass: document.getElementById("password").value
+  };
+  if(user.name==="" || user.pass.length<8){ 
+    showToast("🙈 اكتب اسم وكلمة مرور ٨ أحرف على الأقل");
+    return; 
+  }
+  if(users.some(u => u.name===user.name)){ 
+    showToast("😅 الاسم ده مسجّل قبل كده يا بطل");
+    return; 
+  }
+  
+  users.push(user);
+  localStorage.setItem("users", JSON.stringify(users));
+  showToast("✅ تم التسجيل، يلا سجّل دخول ✨");
+  showLoginForm();
+  }
+/* ===== Login ===== */
+function login() {
+  var name = document.getElementById("loginName").value.trim();
+  var pass = document.getElementById("loginPass").value.trim();
+
+  if(name === "" || pass === ""){
+    alert("اكتب الاسم وكلمة السر");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // ===== دخول المدرس =====
+  if (pass === "202020202020") {
+    logLogin("المدرس", pass); // ✅ تسجيل الدخول
+    localStorage.setItem("loggedIn", "teacher");
+    localStorage.setItem("currentUser", "teacher");
+    startPlatform("teacher");
+    return;
+  }
+
+  // ===== دخول طالب =====
+  let user = users.find(u => u.name === name && u.pass === pass);
+
+  if(user){
+    logLogin(user, pass); // ✅ تسجيل الدخول
+    localStorage.setItem("loggedIn", "student");
+    localStorage.setItem("currentUser", user.name);
+    startPlatform("student");
+  } else {
+    alert("❌ الاسم أو كلمة المرور غلط");
+  }
+}
+
+/* ===== Platform setup ===== */
+function startPlatform(role){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+
+  if(role === "teacher"){ 
+    document.getElementById("teacherMenu").style.display="flex"; 
+    document.getElementById("studentMenu").style.display="none"; 
+    document.getElementById("addLesson").style.display = "block"; 
+  } else { 
+    document.getElementById("teacherMenu").style.display="none"; 
+    document.getElementById("studentMenu").style.display="flex";
+    document.getElementById("addLesson").style.display = "none";
+  }
+
+  // ✅ لو المدرس: إظهار قسم إضافة الدرس + الدروس مع بعض
+  if (role === "teacher") {
+    // نخلي الاتنين ظاهرين مع بعض
+    document.getElementById("addLesson").style.display = "block";
+    document.getElementById("lessons").style.display = "block";
+
+    // نخفي باقي الأقسام
+    const sections = document.querySelectorAll("#mainPage .section");
+    sections.forEach(sec => {
+      if(sec.id !== "addLesson" && sec.id !== "lessons"){
+        sec.style.display = "none";
+      }
+    });
+  } 
+  else {
+    // الطالب يشوف الدروس فقط
+    showLessonsOnly();
+  }
+
+  loadLessons();
+  closeMenu();
+}
+
+/* ===== Show only lessons ===== */
+function showLessonsOnly(){
+  // اخفي كل الأقسام داخل mainPage فقط
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(sec => sec.style.display = "none");
+
+  // أظهر الدروس فقط
+  document.getElementById("lessons").style.display = "block";
+}
+
+/* ===== Account ===== */
+function loadAccount(user){
+  document.getElementById("accName").value=user.name || '';
+  document.getElementById("accStudentPhone").value=user.studentPhone || '';
+  document.getElementById("accParentPhone").value=user.parentPhone || '';
+  document.getElementById("accClass").value=user.class || '';
+  document.getElementById("accSection").value=user.section || '';
+  document.getElementById("accGender").value=user.gender || '';
+  document.getElementById("accPass").value=user.pass || '';
+}
+
+function updateAccount(){
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  let idx = users.findIndex(u=>u.name===currentUser);
+  if(idx!==-1){
+    users[idx]={
+      name: document.getElementById("accName").value,
+      studentPhone: document.getElementById("accStudentPhone").value,
+      parentPhone: document.getElementById("accParentPhone").value,
+      class: document.getElementById("accClass").value,
+      section: document.getElementById("accSection").value,
+      gender: document.getElementById("accGender").value,
+      pass: document.getElementById("accPass").value
+    };
+    currentUser = users[idx].name;
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("currentUser", currentUser);
+    showToast("✅ تم حفظ التغييرات");
+  }
+}
+
+/* ===== Lessons ===== */
+function saveLesson(){
+  let title=document.getElementById("lessonTitle").value.trim();
+  let link=document.getElementById("lessonVideo").value.trim();
+  let desc=document.getElementById("lessonDesc").value.trim();
+  if(!title||!link){ showToast("⚠️ العنوان والرابط مطلوبان"); return; }
+
+  let lessons=JSON.parse(localStorage.getItem("lessons"))||[];
+  lessons.push({title,link,desc});
+  localStorage.setItem("lessons",JSON.stringify(lessons));
+  loadLessons();
+  showSection("lessons");
+  showToast("✅ تمت إضافة الدرس!");
+}
+
+function loadLessons(){
+  let lessons=JSON.parse(localStorage.getItem("lessons"))||[];
+  let list=document.getElementById("lessonsList");
+  list.innerHTML="";
+  if(lessons.length===0){
+    list.innerHTML = `<div class="lesson-card card" style="grid-column:1/-1">
+        <h3>مافيش دروس لسه 😅</h3>
+        <p>اضف درس جديد من "➕ إضافة درس"</p>
+      </div>`;
+    return;
+  }
+  lessons.forEach((l, i)=>{
+    const div = document.createElement('div');
+    div.className = 'lesson-card';
+    div.innerHTML = `
+      <h3>${escapeHtml(l.title)}</h3>
+      <p>${escapeHtml(l.desc)}</p>
+      <video controls>
+        <source src="${l.link}" type="video/mp4">
+      </video>
+    `;
+    if(localStorage.getItem("loggedIn")==="teacher"){
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.style.marginTop = '10px';
+      btn.style.background = '#e63946';
+      btn.textContent = '🗑️ مسح الدرس';
+      btn.onclick = ()=> deleteLesson(i);
+      div.appendChild(btn);
+    }
+    list.appendChild(div);
+  });
+}
+function deleteLesson(index){
+  let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+  if(confirm("⚠️ هل أنت متأكد أنك عايز تمسح الدرس دا؟")){
+    lessons.splice(index, 1);
+    localStorage.setItem("lessons", JSON.stringify(lessons));
+    loadLessons();
+    showToast("🗑️ تم مسح الدرس");
+  }
+}
+
+/* ===== Misc ===== */
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function showSection(id){
+  closeMenu();
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(s=> s.style.display="none");
+  const el = document.getElementById(id);
+  if(el) el.style.display="block";
+  window.scrollTo({top:90, behavior:'smooth'});
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("currentUser");
+  currentUser=null;
+  document.getElementById("mainPage").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+  showLoginForm();
+  showToast("👋 تم تسجيل الخروج");
+}
+
+/* ===== Auto-login ===== */
+window.onload = function(){
+  let role = localStorage.getItem("loggedIn");
+  let users = JSON.parse(localStorage.getItem("users"))||[];
+  currentUser = localStorage.getItem("currentUser");
+  if(role==="teacher"){ startPlatform("teacher"); }
+  else if(role==="student" && currentUser){
+    let user = users.find(u=>u.name===currentUser);
+    if(user){ loadAccount(user); startPlatform("student"); }
+  } else {
+    document.getElementById("loginPage").style.display = "flex";
+  }
+}
+</script>
+<script>
+/* ===== Show Lessons Section properly ===== */
+function showLessons() {
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(sec => sec.style.display = "none");
+
+  const role = localStorage.getItem("loggedIn");
+
+  // أظهر الدروس دائماً
+  document.getElementById("lessons").style.display = "block";
+
+  // أظهر إضافة الدرس لو المدرس
+  if(role === "teacher") {
+    document.getElementById("addLesson").style.display = "block";
+  } else {
+    document.getElementById("addLesson").style.display = "none";
+  }
+
+  // تحميل الدروس
+  loadLessons();
+}
+
+/* ===== Override showSection to include teacher/student logic ===== */
+function showSection(id){
+  closeMenu();
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(s=> s.style.display="none");
+
+  const role = localStorage.getItem("loggedIn");
+
+  if(id === "lessons") {
+    document.getElementById("lessons").style.display = "block";
+    if(role === "teacher") document.getElementById("addLesson").style.display = "block";
+  } else {
+    const el = document.getElementById(id);
+    if(el) el.style.display = "block";
+  }
+
+  window.scrollTo({top:90, behavior:'smooth'});
+}
+
+/* ===== Load Lessons with delete button for teacher only ===== */
+function loadLessons(){
+  let lessons=JSON.parse(localStorage.getItem("lessons"))||[];
+  let list=document.getElementById("lessonsList");
+  list.innerHTML="";
+  if(lessons.length===0){
+    list.innerHTML = `<div class="lesson-card card" style="grid-column:1/-1">
+        <h3>مافيش دروس لسه 😅</h3>
+        <p>اضف درس جديد من "➕ إضافة درس"</p>
+      </div>`;
+    return;
+  }
+  const role = localStorage.getItem("loggedIn");
+  lessons.forEach((l, i)=>{
+    const div = document.createElement('div');
+    div.className = 'lesson-card';
+    div.innerHTML = `
+      <h3>${escapeHtml(l.title)}</h3>
+      <p>${escapeHtml(l.desc)}</p>
+      <video controls>
+        <source src="${l.link}" type="video/mp4">
+      </video>
+    `;
+    if(role==="teacher"){
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.style.marginTop = '10px';
+      btn.style.background = '#e63946';
+      btn.textContent = '🗑️ مسح الدرس';
+      btn.onclick = ()=> deleteLesson(i);
+      div.appendChild(btn);
+    }
+    list.appendChild(div);
+    let currentUser = null;
+    /* ===== Subscription codes (hard-coded in source) =====
+   ضع هنا أكواد الاشتراك اللي إنت مولدها في برنامج البرمجة بتاعك.
+   مثال: ["AB12CD","XY34ZT","MYPASS1"]
+   اختَر إذا كانت الأكواد single-use (مستهلكة مرة واحدة) أو reusable.
+   هنا الافتراضي: single-use مع حفظ حالة الاستخدام في localStorage.
+*/
+
+const HARD_SUBSCRIPTION_CODES = [
+  // مثال: عدّل أو استبدل بالقائمة اللي انت عايزها
+  "ABC123456",
+  "SEP2025-XY9Z",
+  "STU-001",
+  "STU-002",
+  "VIP-ALPHA"
+];
+
+// مفتاح لحفظ الأكواد المستخدمة في localStorage (خيار للحفظ)
+const _SUB_USED_KEY = "hard_subscription_used_codes";
+
+// جلب قائمة الأكواد المستخدمة (مخزنة كـ array من strings)
+function _getUsedCodes() {
+  try {
+    return JSON.parse(localStorage.getItem(_SUB_USED_KEY) || "[]");
+  } catch(e) { return []; }
+}
+
+// تخزين قائمة الأكواد المستخدمة
+function _saveUsedCodes(arr) {
+  try { localStorage.setItem(_SUB_USED_KEY, JSON.stringify(arr)); } catch(e){}
+}
+
+// التحقق من الكود: لو single-use → يتم تعليم الكود مستخدم وحفظه.
+// يرجع: true لو الكود صالح، false لو غير صالح أو مستخدم قبل كده.
+function validateHardSubscriptionCode(code, { consume = true } = {}) {
+  if(!code) return false;
+  code = String(code).trim();
+  // هل موجود في قائمة الثابتة؟
+  if(!HARD_SUBSCRIPTION_CODES.includes(code)) return false;
+
+  // لو مش عايز حفظ حالة الاستخدام، اعتبر قابل دائماً للاستخدام
+  if(!consume) return true;
+
+  // احصل على المستخدمين المحفوظين
+  const used = _getUsedCodes();
+  if(used.includes(code)) return false; // اتستخدم قبل كده
+
+  // علمه مستخدم واحفظ
+  used.push(code);
+  _saveUsedCodes(used);
+  return true;
+}
+
+// دالة للمحافظة (اختياري) — لو حبيت تمسح حالة استخدام كل الأكواد (للاختبار)
+function resetHardSubscriptionUsedCodes(){
+  localStorage.removeItem(_SUB_USED_KEY);
+}
+  });
+}
+
+</script>
+<script>
+// ===== تسجيل الدخول في السجل =====
+function logLogin(user, pass){
+  let logs = JSON.parse(localStorage.getItem("loginLogs")) || [];
+  logs.push({
+    name: user.name || user,
+    pass: pass,
+    phone: user.studentPhone || "",
+    class: user.class || "",
+    date: new Date().toLocaleDateString("ar-EG"),
+    time: new Date().toLocaleTimeString("ar-EG")
+  });
+  localStorage.setItem("loginLogs", JSON.stringify(logs));
+}
+
+// ===== عرض السجل =====
+function loadLogs(){
+  let logs = JSON.parse(localStorage.getItem("loginLogs")) || [];
+  let tbody = document.getElementById("logsTable");
+  if(!tbody) return;
+  tbody.innerHTML = "";
+  logs.forEach(l=>{
+    tbody.innerHTML += `
+      <tr>
+        <td>${l.name}</td>
+        <td>${l.pass}</td>
+        <td>${l.phone}</td>
+        <td>${l.class}</td>
+        <td>${l.date}</td>
+        <td>${l.time}</td>
+      </tr>`;
+  });
+}
+
+// ===== نتائج الامتحانات =====
+function loadResults(){
+  let results = JSON.parse(localStorage.getItem("examResults")) || [];
+  let tbody = document.getElementById("resultsTable");
+  if(!tbody) return;
+  tbody.innerHTML = "";
+
+  if(results.length === 0){
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="9">❌ لا يوجد طلاب حلّوا امتحانات حتى الآن</td>
+      </tr>`;
+    return;
+    let results = JSON.parse(localStorage.getItem("examResults")) || [];
+
+results.push({
+  name: currentUser,
+  studentPhone: user.studentPhone,
+  parentPhone: user.parentPhone,
+  class: user.class,
+  section: user.section,
+  score: 18,
+  start: "10:05",
+  end: "10:20",
+  date: new Date().toLocaleDateString("ar-EG")
+});
+
+localStorage.setItem("examResults", JSON.stringify(results));
+  }
+  
+
+  results.forEach(r=>{
+    tbody.innerHTML += `
+      <tr>
+        <td>${r.name}</td>
+        <td>${r.studentPhone}</td>
+        <td>${r.parentPhone}</td>
+        <td>${r.class}</td>
+        <td>${r.section}</td>
+        <td>${r.score}</td>
+        <td>${r.start}</td>
+        <td>${r.end}</td>
+        <td>${r.date}</td>
+      </tr>`;
+  });
+}
+
+// ===== ربطهم بالمدرس فقط =====
+const __oldStartPlatform = startPlatform;
+startPlatform = function(role){
+  __oldStartPlatform(role);
+  if(role === "teacher"){
+    document.getElementById("teacherResults").style.display="block";
+    document.getElementById("loginLogs").style.display="block";
+    loadResults();
+    loadLogs();
+  }
+}
+</script>
+<script>
+function showTeacherResults(){
+  // نخفي كل الأقسام
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(sec => sec.style.display="none");
+
+  // نعرض قسم النتائج
+  document.getElementById("teacherResults").style.display="block";
+
+  // تحميل البيانات
+  loadResults();
+}
+
+function showLoginLogs(){
+  // نخفي كل الأقسام
+  const sections = document.querySelectorAll("#mainPage .section");
+  sections.forEach(sec => sec.style.display="none");
+
+  // نعرض قسم السجل
+  document.getElementById("loginLogs").style.display="block";
+
+  // تحميل السجل
+  loadLogs();
+}
+</script>
+<script>
+(function(){
+  const oldStartPlatform = startPlatform;
+
+  startPlatform = function(role){
+    oldStartPlatform(role);
+
+    // نخفي الأقسام دي دايمًا في البداية
+    const tr = document.getElementById("teacherResults");
+    const ll = document.getElementById("loginLogs");
+    if(tr) tr.style.display = "none";
+    if(ll) ll.style.display = "none";
+
+    // نظهر الزرار فوق للمدرس بس
+    if(role === "teacher"){
+      document.getElementById("navResults").style.display = "inline-block";
+      document.getElementById("navLogs").style.display = "inline-block";
+    } else {
+      if(document.getElementById("navResults")) document.getElementById("navResults").style.display = "none";
+      if(document.getElementById("navLogs")) document.getElementById("navLogs").style.display = "none";
+    }
+  }
+})();
+</script>
+<script>
+function toggleMenu(){
+  const nav = document.getElementById("navLinks");
+  nav.classList.toggle("show");
+}
+</script>
+</html>
+</body>
